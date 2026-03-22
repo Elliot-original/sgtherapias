@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SG Therapias | Saúde Integrativa e Bem-Estar</title>
+    
+    <!-- Google Fonts: Cormorant Garamond (Elegância/Títulos) e Montserrat (Clareza/Textos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome para Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS (Framework de Estilização) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sg: {
+                            green: '#427A5B', // Verde principal da marca
+                            gold: '#C8A951',  // Dourado da árvore
+                            light: '#FAF9F6', // Fundo off-white relaxante
+                            dark: '#2C3E32',  // Texto escuro (mais suave que preto)
+                            soft: '#F2F5F3'   // Fundo leve para seções
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Imagem de Fundo da Seção Inicial (Hero) */
+        .hero-bg {
+            background-image: url('https://images.unsplash.com/photo-1545205597-3d9d02c29597?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        /* Película sobre a imagem inicial para garantir leitura do texto */
+        .hero-overlay {
+            background-color: rgba(250, 249, 246, 0.90);
+        }
+
+        /* Efeito suave nos cartões */
+        .card-hover-effect {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover-effect:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="bg-sg-light text-sg-dark font-sans antialiased selection:bg-sg-green selection:text-white">
+
+    <!-- ================= HEADER / NAVEGAÇÃO ================= -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-white shadow-sm h-24 flex items-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="flex justify-between items-center h-full">
+                
+                <!-- LOGO REAL -->
+                <!-- Utilizando o exato arquivo da logo que você enviou -->
+                <a href="#" class="flex items-center h-20">
+                    <img src="1000090440.jpg" alt="Logo SG Therapias" class="h-full w-auto object-contain mix-blend-multiply">
+                </a>
+                
+                <!-- Menu Desktop -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="#sobre" class="text-sm font-semibold hover:text-sg-green transition-colors text-gray-700">Sobre Nós</a>
+                    <a href="#especialidades" class="text-sm font-semibold hover:text-sg-green transition-colors text-gray-700">Especialidades</a>
+                    <a href="#profissionais" class="text-sm font-semibold hover:text-sg-green transition-colors text-gray-700">Profissionais</a>
+                    <a href="#contato" class="bg-sg-green text-white px-7 py-2.5 rounded-full text-sm font-bold hover:bg-sg-dark transition-all shadow-md">Agendar Avaliação</a>
+                </div>
+
+                <!-- Botão Menu Mobile -->
+                <div class="lg:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-sg-dark hover:text-sg-green focus:outline-none p-2">
+                        <i class="fa-solid fa-bars text-3xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Painel do Menu Mobile -->
+        <div id="mobile-menu" class="hidden absolute top-24 left-0 w-full bg-white border-t border-gray-100 shadow-xl lg:hidden">
+            <div class="px-6 py-6 space-y-4 flex flex-col text-center">
+                <a href="#sobre" class="block w-full py-3 text-sg-dark font-semibold border-b border-gray-100">Sobre Nós</a>
+                <a href="#especialidades" class="block w-full py-3 text-sg-dark font-semibold border-b border-gray-100">Especialidades</a>
+                <a href="#profissionais" class="block w-full py-3 text-sg-dark font-semibold border-b border-gray-100">Profissionais</a>
+                <a href="#contato" class="block w-full mt-4 bg-sg-green text-white px-6 py-4 rounded-full font-bold shadow-md">Agendar Avaliação</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= HERO SECTION (TELA INICIAL) ================= -->
+    <section class="hero-bg relative min-h-[90vh] flex items-center justify-center pt-24">
+        <div class="hero-overlay absolute inset-0"></div>
+        
+        <div class="relative z-10 max-w-4xl mx-auto px-4 text-center">
+            <span class="inline-block py-1.5 px-5 rounded-full bg-white border border-sg-gold/40 text-sg-gold text-xs font-bold tracking-[0.2em] uppercase mb-8 shadow-sm">
+                Bem-Estar • Energia • Equilíbrio
+            </span>
+            <h1 class="font-serif text-5xl md:text-6xl lg:text-7xl font-bold text-sg-dark mb-6 leading-tight">
+                Cuidando da sua saúde de forma <span class="text-sg-green italic">integral</span> e natural.
+            </h1>
+            <p class="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto font-medium leading-relaxed">
+                Terapias milenares e contemporâneas focadas na raiz do problema. Desperte a autocura do seu corpo, mente e espírito.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-5">
+                <a href="#profissionais" class="bg-sg-green text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-sg-dark transition-all shadow-lg w-full sm:w-auto">
+                    Conhecer as Profissionais
+                </a>
+                <a href="#especialidades" class="text-sg-dark font-bold hover:text-sg-green flex items-center justify-center w-full sm:w-auto px-6 py-4 transition-all">
+                    Ver Especialidades <i class="fa-solid fa-arrow-down ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SOBRE NÓS ================= -->
+    <section id="sobre" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <!-- Imagem Ilustrativa -->
+                <div class="order-2 lg:order-1 relative rounded-3xl overflow-hidden shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?q=80&w=1000&auto=format&fit=crop" alt="Ambiente Terapêutico" class="w-full h-[500px] object-cover hover:scale-105 transition-transform duration-700">
+                </div>
+                
+                <!-- Texto -->
+                <div class="order-1 lg:order-2 text-center lg:text-left">
+                    <span class="text-sg-green font-bold tracking-widest uppercase text-sm mb-3 block">Nossa Essência</span>
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold text-sg-dark mb-6">Harmonia e Qualidade de Vida</h2>
+                    <div class="w-20 h-1 bg-sg-gold mx-auto lg:mx-0 mb-8 rounded-full"></div>
+                    
+                    <p class="text-gray-600 text-lg leading-relaxed mb-6">
+                        A <strong>SG Therapias</strong> é um espaço dedicado ao seu bem-estar profundo. Entendemos que cada ser humano é único e que a verdadeira saúde vai muito além da ausência de sintomas físicos.
+                    </p>
+                    <p class="text-gray-600 text-lg leading-relaxed mb-8">
+                        Através de um atendimento humanizado, unimos o conhecimento da Medicina Tradicional Chinesa, Fitoterapia e Terapias Vibracionais para alinhar suas emoções, corpo físico e campo energético, guiando você em uma jornada de autocura.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ESPECIALIDADES ================= -->
+    <section id="especialidades" class="py-24 bg-sg-soft">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-sg-gold font-bold tracking-widest uppercase text-sm mb-3 block">O que fazemos</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-sg-dark mb-6">Nossas Especialidades</h2>
+                <div class="w-20 h-1 bg-sg-gold mx-auto mb-8 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <!-- Acupuntura -->
+                <div class="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm card-hover-effect">
+                    <div class="w-14 h-14 bg-sg-soft text-sg-green rounded-full flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-yin-yang"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-sg-dark mb-3">Acupuntura</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                        Modalidade milenar baseada na Medicina Tradicional Chinesa. Consiste no diagnóstico e estímulo de pontos específicos para promover o equilíbrio energético.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mt-auto">
+                        <span class="text-xs bg-gray-50 text-gray-600 px-3 py-1.5 rounded-md border border-gray-200">Agulhas e Sementes</span>
+                        <span class="text-xs bg-gray-50 text-gray-600 px-3 py-1.5 rounded-md border border-gray-200">Moxabustão</span>
+                        <span class="text-xs bg-gray-50 text-gray-600 px-3 py-1.5 rounded-md border border-gray-200">Ventosaterapia</span>
+                    </div>
+                </div>
+
+                <!-- Fitoterapia -->
+                <div class="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm card-hover-effect">
+                    <div class="w-14 h-14 bg-sg-soft text-sg-green rounded-full flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-sg-dark mb-3">Fitoterapia</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                        Terapia que utiliza plantas medicinais brasileiras e chinesas. Através de chás, cremes, óleos e tinturas, equilibramos o organismo para que ele busque a autocura.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mt-auto">
+                        <span class="text-xs bg-gray-50 text-gray-600 px-3 py-1.5 rounded-md border border-gray-200">Prevenção e Tratamento</span>
+                    </div>
+                </div>
+
+                <!-- Florais -->
+                <div class="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm card-hover-effect">
+                    <div class="w-14 h-14 bg-sg-soft text-sg-green rounded-full flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-droplet"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-sg-dark mb-3">Terapia Floral Alquímica</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                        Tratamento natural baseado na alquimia (transformação, cura, vitalidade) para equilibrar a saúde de modo geral, tratando os males do corpo físico, emocional e espiritual.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mt-auto">
+                        <span class="text-xs bg-gray-50 text-gray-600 px-3 py-1.5 rounded-md border border-gray-200">Florais LABORCIV</span>
+                    </div>
+                </div>
+
+                <!-- Constelação -->
+                <div class="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm card-hover-effect">
+                    <div class="w-14 h-14 bg-sg-soft text-sg-green rounded-full flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-people-arrows"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-sg-dark mb-3">Constelação Familiar</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                        Método terapêutico profundo para encontrar soluções de problemas recorrentes. Trabalha conflitos familiares, conjugais, questões de saúde e até empresariais.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mt-auto">
+                        <span class="text-xs bg-gray-50 text-gray-600 px-3 py-1.5 rounded-md border border-gray-200">Resolução de Conflitos</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Outros Serviços -->
+            <div class="text-center pt-8 border-t border-gray-200">
+                <p class="text-sm text-gray-500 font-bold uppercase tracking-wider mb-6">E também oferecemos:</p>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <span class="px-5 py-2.5 bg-white text-sg-green text-sm font-bold rounded-full border border-sg-green/20 shadow-sm">Auriculoterapia</span>
+                    <span class="px-5 py-2.5 bg-white text-sg-green text-sm font-bold rounded-full border border-sg-green/20 shadow-sm">Alinhamento Vibracional Vertebral</span>
+                    <span class="px-5 py-2.5 bg-white text-sg-green text-sm font-bold rounded-full border border-sg-green/20 shadow-sm">Radiestesia Terapêutica</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PROFISSIONAIS (IMAGENS CORRIGIDAS DEFINITIVAMENTE) ================= -->
+    <section id="profissionais" class="py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-sg-gold font-bold tracking-widest uppercase text-sm mb-3 block">Excelência e Cuidado</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-sg-dark mb-6">Quem vai cuidar de você</h2>
+                <div class="w-20 h-1 bg-sg-gold mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                
+                <!-- CARTÃO ELAINE GUERRA -->
+                <div class="bg-sg-soft rounded-2xl overflow-hidden shadow-lg flex flex-col h-full border border-gray-100 card-hover-effect">
+                    
+                    <!-- FOTO REAL ELAINE -->
+                    <!-- Inserido o arquivo exato da Elaine -->
+                    <div class="w-full h-[400px] overflow-hidden bg-gray-200">
+                        <img src="1000090537.jpg" alt="Foto de Elaine Guerra" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700">
+                    </div>
+
+                    <!-- CONTEÚDO ELAINE -->
+                    <div class="p-8 md:p-10 flex flex-col flex-grow bg-white">
+                        <h3 class="font-serif text-3xl font-bold text-sg-dark">Elaine Guerra</h3>
+                        <p class="text-sg-green font-bold text-xs tracking-widest uppercase mt-2 mb-6">Biomédica</p>
+
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6 italic border-l-4 border-sg-gold pl-4">
+                            "Com um olhar integral e acolhedor, uno o conhecimento científico à sabedoria milenar para descobrir a raiz do seu desconforto corporais e promover vitalidade."
+                        </p>
+
+                        <div class="flex-grow">
+                            <p class="text-sm font-bold text-sg-dark uppercase mb-3"><i class="fa-solid fa-star text-sg-gold mr-2 text-xs"></i> Formação e Especialidades</p>
+                            <ul class="text-sm text-gray-600 space-y-2 mb-8">
+                                <li class="flex items-start"><i class="fa-solid fa-check text-sg-green mt-1 mr-2 text-xs"></i> Pós-graduada em Acupuntura e Fitoterapia</li>
+                                <li class="flex items-start"><i class="fa-solid fa-check text-sg-green mt-1 mr-2 text-xs"></i> Acupuntura e Auriculoterapia</li>
+                                <li class="flex items-start"><i class="fa-solid fa-check text-sg-green mt-1 mr-2 text-xs"></i> Estética Facial e Corporal</li>
+                                <li class="flex items-start"><i class="fa-solid fa-check text-sg-green mt-1 mr-2 text-xs"></i> Terapia Vibracional e Aromaterapia</li>
+                            </ul>
+                        </div>
+                        
+                        <!-- CTA WhatsApp Elaine -->
+                        <a href="https://api.whatsapp.com/send?phone=5511982756684" target="_top" class="w-full text-center bg-[#25D366] text-white py-4 rounded-xl font-bold hover:bg-green-600 transition-colors shadow-md mt-auto flex items-center justify-center">
+                            <i class="fa-brands fa-whatsapp text-2xl mr-3"></i> Falar com Elaine
+                        </a>
+                    </div>
+                </div>
+
+                <!-- CARTÃO FÁTIMA SOARES -->
+                <div class="bg-sg-soft rounded-2xl overflow-hidden shadow-lg flex flex-col h-full border border-gray-100 card-hover-effect">
+                    
+                    <!-- FOTO REAL FÁTIMA -->
+                    <!-- Inserido o arquivo exato da Fátima -->
+                    <div class="w-full h-[400px] overflow-hidden bg-gray-200">
+                        <img src="1000090540.jpg" alt="Foto de Fátima Soares" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700">
+                    </div>
+
+                    <!-- CONTEÚDO FÁTIMA -->
+                    <div class="p-8 md:p-10 flex flex-col flex-grow bg-white">
+                        <h3 class="font-serif text-3xl font-bold text-sg-dark">Fátima Soares</h3>
+                        <p class="text-sg-green font-bold text-xs tracking-widest uppercase mt-2 mb-6">Facilitadora Sistêmica</p>
+
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6 italic border-l-4 border-sg-gold pl-4">
+                            "Acredito no poder da libertação emocional. Através de uma escuta sensível, guio você em processos profundos para resgatar a harmonia em sua história."
+                        </p>
+
+                        <div class="flex-grow">
+                            <p class="text-sm font-bold text-sg-dark uppercase mb-3"><i class="fa-solid fa-star text-sg-gold mr-2 text-xs"></i> Formação e Especialidades</p>
+                            <ul class="text-sm text-gray-600 space-y-2 mb-8">
+                                <li class="flex items-start"><i class="fa-solid fa-check text-sg-green mt-1 mr-2 text-xs"></i> Constelação Sistêmica Familiar</li>
+                                <li class="flex items-start"><i class="fa-solid fa-check text-sg-green mt-1 mr-2 text-xs"></i> Terapeuta do Sistema Alquímico LABORCIV</li>
+                                <li class="flex items-start"><i class="fa-solid fa-check text-sg-green mt-1 mr-2 text-xs"></i> Radiestesia Terapêutica</li>
+                                <li class="flex items-start"><i class="fa-solid fa-check text-sg-green mt-1 mr-2 text-xs"></i> Psicoterapia Reencarnacionista</li>
+                            </ul>
+                        </div>
+                        
+                        <!-- CTA WhatsApp Fátima -->
+                        <a href="https://api.whatsapp.com/send?phone=5511995856684" target="_top" class="w-full text-center bg-[#25D366] text-white py-4 rounded-xl font-bold hover:bg-green-600 transition-colors shadow-md mt-auto flex items-center justify-center">
+                            <i class="fa-brands fa-whatsapp text-2xl mr-3"></i> Falar com Fátima
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CONTATO GERAL E RODAPÉ ================= -->
+    <section id="contato" class="py-20 bg-sg-dark text-white border-b-8 border-sg-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="font-serif text-3xl md:text-4xl font-bold mb-4">Informações de Contato</h2>
+                <p class="text-sg-light/70 font-light">Estamos prontas para receber você.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center border-t border-white/10 pt-12">
+                
+                <!-- Telefones Visíveis -->
+                <div class="flex flex-col items-center">
+                    <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center mb-4">
+                        <i class="fa-brands fa-whatsapp text-xl text-sg-gold"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">Agendamentos</h4>
+                    <p class="text-sg-light/80 text-sm mb-1">Elaine: (11) 98275-6684</p>
+                    <p class="text-sg-light/80 text-sm">Fátima: (11) 99585-6684</p>
+                </div>
+
+                <!-- Email -->
+                <div class="flex flex-col items-center">
+                    <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center mb-4">
+                        <i class="fa-regular fa-envelope text-xl text-sg-gold"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">E-mail</h4>
+                    <a href="mailto:sgtherapias@gmail.com" target="_top" class="text-sg-light/80 text-sm hover:text-white transition-colors">sgtherapias@gmail.com</a>
+                </div>
+
+                <!-- Redes Sociais -->
+                <div class="flex flex-col items-center">
+                    <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center mb-4">
+                        <i class="fa-brands fa-instagram text-xl text-sg-gold"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">Acompanhe</h4>
+                    <a href="https://instagram.com/sgtherapias" target="_top" class="text-sg-light/80 text-sm hover:text-white transition-colors">@sgtherapias</a>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Simples -->
+    <footer class="bg-[#1F2C24] py-6 text-center">
+        <div class="max-w-7xl mx-auto px-4">
+            <p class="text-xs text-gray-400">&copy; 2026 SG Therapias. Todos os direitos reservados. Saúde Integrativa e Bem-Estar.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts de Interação Básica -->
+    <script>
+        // Funcionalidade do Menu Mobile
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Fechar o menu ao clicar em um link no mobile
+        menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+
